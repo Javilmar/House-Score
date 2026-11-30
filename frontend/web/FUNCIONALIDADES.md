@@ -166,7 +166,7 @@ Calculadora, pre-cargable desde cualquier listing.
 |---|---|---|
 | ITP (segunda mano) | 4 % | 9 % |
 | AJD (obra nueva) | 0,75 % | 1,5 % |
-| IVA obra nueva | 10 % | 10 % |
+| IVA obra nueva | 4 % | 4 % |
 | Otros gastos | 1,5 % del precio + 400 € de tasación | igual |
 
 ### 4.7 Cómo funciona (`views/ComoFunciona.tsx`)

@@ -1,7 +1,7 @@
 /** Cálculo hipotecario: port literal de `calc_impuestos` (app.py:791) y `calc_hipoteca` (app.py:824). */
 
-// Fiscalidad orientativa 2026 (app.py:54-63); ITP de Madrid rebajado al 4 %
-export const IVA_OBRA_NUEVA = 0.1
+// Fiscalidad orientativa 2026 (app.py:54-63); ITP de Madrid e IVA de obra nueva rebajados al 4 %
+export const IVA_OBRA_NUEVA = 0.04
 export const ITP: Record<string, number> = { 'Comunidad de Madrid': 0.04, 'Castilla-La Mancha': 0.09 }
 export const AJD: Record<string, number> = { 'Comunidad de Madrid': 0.0075, 'Castilla-La Mancha': 0.015 }
 export const OTROS_GASTOS_PCT = 0.015
@@ -47,7 +47,7 @@ export function calcImpuestos(precio: number, esObraNueva: boolean, ccaa: string
     const ajd = pyRound(p * ajdTipo)
     return {
       items: [
-        ['IVA (10%)', iva],
+        ['IVA (4%)', iva],
         [`AJD (${(ajdTipo * 100).toFixed(2)}% — ${ccaa})`, ajd],
       ],
       total: iva + ajd,
