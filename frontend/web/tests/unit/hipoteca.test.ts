@@ -32,22 +32,22 @@ describe('calcImpuestos', () => {
   it('segunda mano CLM: ITP 9 %', () => {
     expect(calcImpuestos(200000, false, CLM).total).toBe(18000)
   })
-  it('obra nueva CLM: IVA 10 % + AJD 1,50 %', () => {
+  it('obra nueva CLM: IVA 4 % + AJD 1,50 %', () => {
     expect(calcImpuestos(250000, true, CLM)).toEqual({
       items: [
-        ['IVA (10%)', 25000],
+        ['IVA (4%)', 10000],
         ['AJD (1.50% — Castilla-La Mancha)', 3750],
       ],
-      total: 28750,
+      total: 13750,
     })
   })
   it('obra nueva Madrid: AJD 0,75 % con redondeo bancario', () => {
     expect(calcImpuestos(2500, true, MAD)).toEqual({
       items: [
-        ['IVA (10%)', 250],
+        ['IVA (4%)', 100],
         ['AJD (0.75% — Comunidad de Madrid)', 19],
       ],
-      total: 269,
+      total: 119,
     })
     expect(calcImpuestos(1250, false, MAD).total).toBe(50)
   })
@@ -78,9 +78,9 @@ describe('calcHipoteca', () => {
   })
   it('obra nueva CLM', () => {
     const h = calcHipoteca(250000, 0.2, 30, 0.03, true, CLM)
-    expect(h.impuestos.total).toBe(28750)
-    expect(h.ahorro_necesario).toBe(82900)
-    expect(h.total_pagado).toBe(386455)
+    expect(h.impuestos.total).toBe(13750)
+    expect(h.ahorro_necesario).toBe(67900)
+    expect(h.total_pagado).toBe(371455)
     expect(h.cuota_mensual).toBe(843)
   })
   it('extremos de sliders: 5 % entrada, 40 años, 8 %', () => {
@@ -101,9 +101,9 @@ describe('calcHipoteca', () => {
       entrada: 61728,
       cuota_mensual: 1042,
       otros_gastos: 2252,
-      ahorro_necesario: 77252,
+      ahorro_necesario: 69844,
       total_intereses: 788,
-      total_pagado: 139769,
+      total_pagado: 132361,
     })
   })
   it('100 % de entrada: sin préstamo', () => {
